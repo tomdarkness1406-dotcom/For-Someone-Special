@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Anniversary</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background: linear-gradient(135deg, #ffe5ec, #ffc2d1);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow-x: hidden;
+            padding: 20px;
+            position: relative;
+        }
+
+        /* Nút bật nhạc / mở thư ban đầu */
+        .start-container {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 100;
+            text-align: center;
+            transition: all 0.4s ease;
+        }
+
+        .open-btn {
+            background: #ff4d6d;
+            color: white;
+            border: none;
+            padding: 16px 40px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 10px 20px rgba(255, 77, 109, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .open-btn:hover {
+            background: #ff758f;
+            transform: scale(1.05);
+            box-shadow: 0 12px 25px rgba(255, 77, 109, 0.4);
+        }
+
+        /* Container nội dung thư */
+        .card {
+            background: rgba(255, 255, 255, 0.88);
+            backdrop-filter: blur(10px);
+            padding: 40px 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            max-width: 600px;
+            width: 100%;
+            z-index: 10;
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            display: none; /* Ẩn mặc định, hiện bằng JS */
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.8s ease-out;
+        }
+
+        /* Hiệu ứng hiện thư mượt mà */
+        .card.show {
+            display: block;
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        h1 {
+            color: #ff4d6d;
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 2.5rem;
+            letter-spacing: 1px;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .content {
+            color: #4a4a4a;
+            line-height: 1.8;
+            font-size: 1.05rem;
+            text-align: justify;
+        }
+
+        .content p {
+            margin-bottom: 15px;
+        }
+
+        .signature {
+            text-align: right;
+            margin-top: 30px;
+            font-style: italic;
+            color: #ff4d6d;
+            font-weight: bold;
+        }
+
+        /* Hiệu ứng nổi bong bóng sticker */
+        .bubble {
+            position: absolute;
+            bottom: -50px;
+            font-size: 32px;
+            user-select: none;
+            pointer-events: none;
+            animation: floatUp 8s linear infinite;
+            opacity: 0;
+            z-index: 5;
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(0) translateX(0) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.85;
+            }
+            90% {
+                opacity: 0.85;
+            }
+            100% {
+                transform: translateY(-105vh) translateX(var(--random-x)) rotate(var(--random-rotate));
+                opacity: 0;
+            }
+        }
+
+        /* Thanh điều khiển nhạc nhỏ ở góc màn hình */
+        .music-control {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 100;
+            background: rgba(255, 255, 255, 0.9);
+            padding: 8px 15px;
+            border-radius: 30px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            display: none; /* Chỉ hiện sau khi mở thư */
+            align-items: center;
+            gap: 8px;
+            font-size: 0.9rem;
+            color: #4a4a4a;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .music-icon {
+            animation: spin 3s linear infinite;
+            display: inline-block;
+        }
+
+        .music-icon.paused {
+            animation-play-state: paused;
+        }
+
+        @keyframes spin {
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="start-container" id="start-box">
+        <button class="open-btn" onclick="openLetter()">💌 Bật Nhạc & Mở Thư</button>
+    </div>
+
+    <div class="card" id="love-letter">
+        <h1>Happy Anniversary</h1>
+        <div class="content">
+            <p><strong>Gửi Ruby,</strong></p>
+            <p>Chúc mừng em là cô gái may mắn được nhận lá thư này =))).</p>
+            <p>Thui nghiêm túc nì. Đây là lần đầu tiên anh viết thư cho em, tuy em không phải là người đầu tiên anh gửi thư cho nhưng anh mong em sẽ là người cuối cùng được anh làm điều này.</p>
+            <p>Đến lúc em nhận được thư thì cũng đã hơn 2 tháng mình quen nhau rùi, anh chuẩn bị quà hơi trễ nên thông cảm nhooo. Anh tìm món này cũng cực phết á nên mong rằng nó được đặt nơi em nhìn thấy mỗi ngày. Anh đắn đo mãi và rùi chọn món này vì sắp tới mình xa nhau nên anh mong mỗi lần em mệt hay buồn thì khi nhìn thấy nó sẽ cho em cảm giác là anh luôn bên cạnh em và rùi em sẽ vui hơn. Hihi, thấy anh hay khồng.</p>
+            <p>Hai tháng qua trôi cũng lâu nhỉ, anh thấy mình khá là trẻ con khi hay nghĩ nhiều và ghen vớ vẩn mấy cái lặt vặt vầy rùi lại làm em không vui. Anh sẽ thay đổi để không như vầy nữa. Anh cũng muốn em quan tâm anh hơn, để ý anh hơn, chủ động hơn. Có gì không oke thì cứ kể với anh nha, anh luôn sẵn sàng lắng nghe.</p>
+            <p class="signature">
+                Yêu vợ<br>
+                From Tom nger
+            </p>
+        </div>
+    </div>
+
+    <audio id="bg-music" loop>
+        <source src="https://files.catbox.moe/tq2hdt.mp3" type="audio/mp3">
+    </audio>
+
+    <div class="music-control" id="music-mini" onclick="toggleMusic()">
+        <span class="music-icon" id="music-status-icon">🎵</span>
+        <span id="music-text">Đang phát nhạc...</span>
+    </div>
+
+    <script>
+        const music = document.getElementById('bg-music');
+        const startBox = document.getElementById('start-box');
+        const letter = document.getElementById('love-letter');
+        const musicMini = document.getElementById('music-mini');
+        const musicIcon = document.getElementById('music-status-icon');
+        const musicText = document.getElementById('music-text');
+
+        // Thiết lập âm lượng vừa nghe (40%)
+        music.volume = 0.4;
+
+        // Hàm click mở thư chắc chắn chạy công khai trực tuyến
+        function openLetter() {
+            // 1. Ẩn nút bấm ngay lập tức để tạo độ mượt
+            startBox.style.opacity = '0';
+            setTimeout(() => startBox.remove(), 400);
+
+            // 2. Hiển thị khung thư và kích hoạt hiệu ứng
+            letter.classList.add('show');
+
+            // 3. Hiển thị nút điều khiển nhạc ở góc
+            musicMini.style.display = 'flex';
+
+            // 4. Chạy hiệu ứng bong bóng sticker liên tục (Trái tim & Hà mã)
+            setInterval(createBubble, 450);
+
+            // 5. Kích hoạt phát nhạc trực tuyến
+            music.play().catch(error => {
+                console.log("Trình duyệt chặn hoặc lỗi âm thanh: ", error);
+                musicText.innerText = "Bấm để bật nhạc";
+            });
+        }
+
+        // Hàm bật/tắt nhạc thủ công khi đang đọc
+        function toggleMusic() {
+            if (music.paused) {
+                music.play().catch(e => console.log(e));
+                musicIcon.classList.remove('paused');
+                musicText.innerText = "Đang phát nhạc...";
+            } else {
+                music.pause();
+                musicIcon.classList.add('paused');
+                musicText.innerText = "Đã dừng nhạc";
+            }
+        }
+
+        // Danh sách sticker trái tim và hà mã 🦛
+        const stickers = ['❤️', '💖', '💝', '🦛', '💕', '🦛'];
+
+        function createBubble() {
+            const bubble = document.createElement('div');
+            bubble.classList.add('bubble');
+            
+            // Chọn ngẫu nhiên một sticker
+            bubble.innerText = stickers[Math.floor(Math.random() * stickers.length)];
+            
+            // Vị trí ngang ngẫu nhiên toàn màn hình
+            bubble.style.left = Math.random() * 100 + 'vw';
+            
+            // Kích thước ngẫu nhiên (20px - 38px)
+            const size = Math.random() * 18 + 20; 
+            bubble.style.fontSize = size + 'px';
+            
+            // Thời gian bay ngẫu nhiên lên trên (6s - 10s)
+            const duration = Math.random() * 4 + 6;
+            bubble.style.animationDuration = duration + 's';
+            
+            // Độ lắc lư ngẫu nhiên
+            bubble.style.setProperty('--random-x', (Math.random() * 240 - 120) + 'px');
+            bubble.style.setProperty('--random-rotate', (Math.random() * 360) + 'deg');
+            
+            document.body.appendChild(bubble);
+            
+            // Xóa sticker sau khi bay xong ẩn khỏi màn hình để mượt máy
+            setTimeout(() => {
+                bubble.remove();
+            }, duration * 1000);
+        }
+    </script>
+</body>
+</html>
